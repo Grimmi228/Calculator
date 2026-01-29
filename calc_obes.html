@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!-- saved from url=(0051)file:///C:/Users/German.Martsen/Downloads/CALC.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор обеспечения</title>
+    <style>
+:root {
+    --primary:#2563eb;
+    --accent:#0ea5e9;
+    --success:#16a34a;
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+}
+
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    padding:30px;
+    color:var(--text);
+}
+
+.wrapper{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+    gap:24px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.container,
+.calc-container{
+    background:var(--card);
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+
+h2,h3{
+    margin-top:0;
+    color:var(--primary);
+    text-align:center;
+}
+
+label{
+    font-weight:600;
+    font-size:14px;
+    display:block;
+    margin-top:14px;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border-radius:10px;
+    border:1px solid #cbd5e1;
+    font-size:15px;
+}
+
+input:focus,select:focus{
+    outline:none;
+    border-color:var(--primary);
+}
+
+.highlight,
+.result{
+    background:#f8fafc;
+    border-left:5px solid var(--accent);
+    border-radius:12px;
+    padding:14px;
+    margin-top:14px;
+    font-weight:600;
+    font-size:18px;
+    text-align:center;
+}
+
+.tariff-box{
+    background:#f8fafc;
+    border-radius:12px;
+    padding:12px;
+    margin-top:10px;
+    border-left:5px solid var(--primary);
+    font-size:15px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:16px;
+    font-size:14px;
+}
+
+th,td{
+    padding:10px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+.success{
+    background:#ecfdf5;
+    border-left-color:var(--success);
+}
+</style>
+
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="container">
+        <h2>Калькулятор обеспечения</h2>
+        <label for="lotAmount">Сумма лота:</label>
+        <input type="number" id="lotAmount" oninput="calculate()" placeholder="Введите сумму">
+        
+        <label for="securityRate">Обеспечение (%):</label>
+        <select id="securityRate" onchange="calculate()">
+            <option value="3">3%</option>
+            <option value="5">5%</option>
+        </select>
+        
+        <div class="highlight" id="securityResult">Обеспечение: 0 тенге</div>
+        <div class="highlight" id="advance30">Аванс 30%: 0 тенге</div>
+        
+        <h3>Расчеты по обеспечению на Год</h3>
+        <div class="tariff-box" id="tariff3">Тариф 3.0%: 0 тенге</div>
+        <div class="tariff-box" id="tariff3_5">Тариф 3.5%: 0 тенге</div>
+        <div class="tariff-box" id="tariff2_5">Тариф 2.5%: 0 тенге</div>
+        <div class="tariff-box" id="tariff4">Тариф 4.0%: 0 тенге</div>
+
+	<h3>Расчеты по обеспечению на 2 Года</h3>
+        <div class="tariff-box" id="tariff6">Тариф 6.0%: 0 тенге</div>
+        <div class="tariff-box" id="tariff7">Тариф 7.0%: 0 тенге</div>
+        <div class="tariff-box" id="tariff5">Тариф 5.0%: 0 тенге</div>
+        <div class="tariff-box" id="tariff8">Тариф 8.0%: 0 тенге</div>
+        
+        <h3>Расчеты по авансу на Год</h3>
+        <div class="tariff-box" id="advanceTariff3">Тариф 3.0%: 0 тенге</div>
+        <div class="tariff-box" id="advanceTariff3_5">Тариф 3.5%: 0 тенге</div>
+        <div class="tariff-box" id="advanceTariff2_5">Тариф 2.5%: 0 тенге</div>
+        <div class="tariff-box" id="advanceTariff4">Тариф 4.0%: 0 тенге</div>
+
+	<h3>Расчеты по авансу на 2 Года</h3>
+        <div class="tariff-box" id="advanceTariff6">Тариф 6.0%: 0 тенге</div>
+        <div class="tariff-box" id="advanceTariff7">Тариф 7.0%: 0 тенге</div>
+        <div class="tariff-box" id="advanceTariff5">Тариф 5.0%: 0 тенге</div>
+        <div class="tariff-box" id="advanceTariff8">Тариф 8.0%: 0 тенге</div>
+        
+        <h3>Экономия клиента</h3>
+        <table>
+            <tbody><tr>
+                <th>Тариф</th>
+                <th>Экономия по обеспечению</th>
+                <th>Экономия по авансу</th>
+            </tr>
+            <tr>
+                <td>3%</td>
+                <td id="saving3">0 тенге</td>
+                <td id="savingAdvance3">0 тенге</td>
+            </tr>
+            <tr>
+                <td>3.5%</td>
+                <td id="saving3_5">0 тенге</td>
+                <td id="savingAdvance3_5">0 тенге</td>
+            </tr>
+            <tr>
+                <td>2.5%</td>
+                <td id="saving2_5">0 тенге</td>
+                <td id="savingAdvance2_5">0 тенге</td>
+            </tr>
+            <tr>
+                <td>4%</td>
+                <td id="saving4">0 тенге</td>
+                <td id="savingAdvance4">0 тенге</td>
+            </tr>
+        </tbody></table>
+
+  
+<h3>Экономия клиента по Тарифу на 2 Года</h3>
+	<table>
+            <tbody><tr>
+                <th>Тариф</th>
+                <th>Экономия по обеспечению</th>
+                <th>Экономия по авансу</th>
+            </tr>
+            <tr>
+                <td>6%</td>
+                <td id="saving6">0 тенге</td>
+                <td id="savingAdvance6">0 тенге</td>
+            </tr>
+            <tr>
+                <td>7%</td>
+                <td id="saving7">0 тенге</td>
+                <td id="savingAdvance7">0 тенге</td>
+            </tr>
+            <tr>
+                <td>5%</td>
+                <td id="saving5">0 тенге</td>
+                <td id="savingAdvance5">0 тенге</td>
+            </tr>
+            <tr>
+                <td>8%</td>
+                <td id="saving8">0 тенге</td>
+                <td id="savingAdvance8">0 тенге</td>
+            </tr>
+        </tbody></table>
+    </div>
+
+    <div class="calc-container">
+        <h3>Калькулятор +16% НДС</h3>
+        <label for="customAmount">Введите сумму по протоколу итогов:</label>
+        <input type="number" id="customAmount" oninput="calculateCustom()" placeholder="Введите сумму">
+        <div class="result" id="customResult">Результат: 0 тенге</div>
+    </div>
+	
+	<div class="container">
+        <h2>Калькулятор Демпинга</h2>
+        <label for="userAmount">Введите сумму:</label>
+        <input type="number" id="userAmount" oninput="calculateSavings()" placeholder="Введите сумму демпинга">
+        
+        <h3>Результаты расчета</h3>
+        <div class="tariff-box" id="calc2_5">Тариф 2.5%: 0</div>
+        <div class="tariff-box" id="calc3">Тариф 3%: 0</div>
+        <div class="tariff-box" id="calc3_5">Тариф 3.5%: 0</div>
+        <div class="tariff-box" id="calc4">Тариф 4%: 0</div>
+        
+        <h3>Экономия клиента</h3>
+        <table>
+            <tbody><tr>
+                <th>Тариф</th>
+                <th>Экономия</th>
+            </tr>
+            <tr><td>2.5%</td><td id="save2_5">0</td></tr>
+            <tr><td>3%</td><td id="save3">0</td></tr>
+            <tr><td>3.5%</td><td id="save3_5">0</td></tr>
+            <tr><td>4%</td><td id="save4">0</td></tr>
+        </tbody></table>
+    </div>
+	
+</div>
+
+
+
+<script>
+    function formatNumber(num) {
+        return num.toLocaleString('ru-RU') + ' тенге';
+    }
+
+  function calculate() {
+    let lotAmount = parseFloat(document.getElementById('lotAmount').value) || 0;
+    let securityRate = parseFloat(document.getElementById('securityRate').value); // Оставляем без деления на 100
+    let securityAmount = lotAmount * (securityRate / 100); // Здесь уже делим на 100
+    let advanceAmount = lotAmount * 0.3; // 30% от суммы
+    
+    document.getElementById('securityResult').textContent = `Обеспечение: ${formatNumber(securityAmount)}`;
+    document.getElementById('advance30').textContent = `Аванс 30%: ${formatNumber(advanceAmount)}`;
+
+    let tariffs = [0.03, 0.035, 0.025, 0.04, 0.06, 0.07, 0.05, 0.08];
+    let tariffIds = ["tariff3", "tariff3_5", "tariff2_5", "tariff4", "tariff6", "tariff7", "tariff5", "tariff8"];
+    let advanceIds = ["advanceTariff3", "advanceTariff3_5", "advanceTariff2_5", "advanceTariff4", "advanceTariff6", "advanceTariff7", "advanceTariff5", "advanceTariff8"];
+    let savingIds = ["saving3", "saving3_5", "saving2_5", "saving4", "saving6", "saving7", "saving5", "saving8"];
+    let savingAdvanceIds = ["savingAdvance3", "savingAdvance3_5", "savingAdvance2_5", "savingAdvance4", "savingAdvance6", "savingAdvance7", "savingAdvance5", "savingAdvance8"];
+
+
+
+    tariffs.forEach((tariff, index) => {
+        let tariffValue = securityAmount * tariff;
+        let advanceTariffValue = advanceAmount * tariff;
+        let tariffPercentage = (tariff * 100).toFixed(1); // Округляем до одного знака после запятой
+        
+        document.getElementById(tariffIds[index]).textContent = `Тариф ${tariffPercentage}%: ${formatNumber(tariffValue)}`;
+        document.getElementById(advanceIds[index]).textContent = `Тариф ${tariffPercentage}%: ${formatNumber(advanceTariffValue)}`;
+        document.getElementById(savingIds[index]).textContent = formatNumber(securityAmount - tariffValue);
+        document.getElementById(savingAdvanceIds[index]).textContent = formatNumber(advanceAmount - advanceTariffValue);
+    });
+    }
+
+    function calculateCustom() {
+        let customAmount = parseFloat(document.getElementById('customAmount').value) || 0;
+        let result = customAmount * 1.16;
+        document.getElementById('customResult').textContent = `Результат: ${formatNumber(result)}`;
+    }
+	
+	 function calculateSavings() {
+            let userAmount = parseFloat(document.getElementById('userAmount').value) || 0;
+            let tariffs = [0.025, 0.03, 0.035, 0.04];
+            let tariffIds = ["calc2_5", "calc3", "calc3_5", "calc4"];
+            let savingIds = ["save2_5", "save3", "save3_5", "save4"];
+            
+            tariffs.forEach((tariff, index) => {
+                let tariffValue = userAmount * tariff;
+		let tariffPercentage = (tariff * 100).toFixed(1); // Округляем до одного знака после запятой
+                document.getElementById(tariffIds[index]).textContent = `Тариф ${tariffPercentage}%: ${formatNumber(tariffValue)}`;
+                document.getElementById(savingIds[index]).textContent = formatNumber(userAmount - tariffValue);
+            });
+        }
+
+</script>
+
+
+
+</body></html>
